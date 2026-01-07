@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shrinanda Infotech: Secure, scalable IT solutions for enterprises. Managed IT, cloud, cybersecurity, and more.">
+    <meta name="keywords" content="IT services, cybersecurity, cloud solutions, managed IT, Shrinanda Infotech">
+    <title>Shrinanda Infotech - Secure IT Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For icons -->
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0A1024 0%, #0F1A2A 100%);
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        p {
+            color: #B0B0B0;
+        }
+        a {
+            text-decoration: none;
+            color: #FF8C00;
+        }
+        a:hover {
+            color: #FF6A00;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .glow {
+            box-shadow: 0 0 20px #FF8C00;
+            transition: box-shadow 0.3s ease;
+        }
+        .glow:hover {
+            box-shadow: 0 0 30px #FF6A00;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #FF8C00;
+            color: #0A1024;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #FF6A00;
+            box-shadow: 0 0 20px #FF6A00;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #FF8C00;
+            color: #FF8C00;
+        }
+        .btn-secondary:hover {
+            background: #FF8C00;
+            color: #0A1024;
+        }
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        /* Tech Lines Animation */
+        .tech-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="0" y1="50" x2="100" y2="50" stroke="%23FF8C00" stroke-width="0.5" opacity="0.1"/></svg>') repeat;
+            animation: moveLines 10s linear infinite;
+        }
+        @keyframes moveLines {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #0A1024;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            padding: 15px 0;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FF8C00;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            color: #FFFFFF;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #FF6A00;
+        }
+        .nav-cta {
+            margin-left: 30px;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #FFFFFF;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        /* Mobile Nav */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #0A1024;
+                flex-direction: column;
+                display: none;
+                padding: 20px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+            }
+            .nav-cta {
+                margin: 10px 0;
+                text-align: center;
+            }
+        }
+        /* Sections */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        /* Hero */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0A1024 0%, #0F1A2A 100%);
+            overflow: hidden;
+            padding-top: 100px; /* Adjust for fixed nav */
+        }
+        #hero .tech-lines {
+            z-index: -1;
+        }
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+        /* Why Choose Us */
+        #why-choose {
+            background: #0A1024;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .highlight {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 140, 0, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .highlight:hover {
+            transform: translateY(-10px);
+        }
+        .highlight i {
+            font-size: 3rem;
+            color: #FF8C00;
+            margin-bottom: 15px;
+        }
+        /* Services */
+        #services {
+            background: #0F1A2A;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: #0A1024;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #FF8C00;
+        }
+        .service-card:hover {
+            box-shadow: 0 0 20px #FF6A00;
+            transform: scale(1.05);
+        }
+        /* Process */
+        #process {
+            background: #0A1024;
+        }
+        .process-steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .step {
+            text-align: center;
+            margin: 20px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #FF8C00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+        /* Case Studies */
+        #case-studies {
+            background: #0F1A2A;
+        }
+        .case-card {
+            background: #0A1024;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #FF8C00;
+        }
+        /* Testimonials */
+        #testimonials {
+            background: #0A1024;
+        }
+        .testimonial-slider {
+            overflow: hidden;
+            position: relative;
+        }
+        .testimonial {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .testimonial.active {
+            display: block;
+        }
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .testimonial cite {
+            color: #FF8C00;
+        }
+        .slider-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .slider-btn {
+            background: #FF8C00;
+            border: none;
+            padding: 10px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        /* Contact */
+        #contact {
+            background: #0F1A2A;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #0A1024;
+            border: 1px solid #FF8C00;
+            border-radius: 5px;
+            color: #FFFFFF;
+        }
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+        }
+        /* Footer */
+        footer {
+            background: #0A1024;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            margin: 0 15px;
+        }
+        .social-icons a {
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2rem;
+            }
+            .process-steps {
+                flex-direction: column;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container">
+            <div class="logo">Shrinanda Infotech</div> <!-- Dummy logo as text -->
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#case-studies">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#contact" class="btn">Get Free Consultation</a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="tech-lines"></div>
+        <div class="container fade-in">
+            <h1>Secure. Scalable. Smart IT Solutions</h1>
+            <p>Empower your business with enterprise-grade IT services from Shrinanda Infotech. From cybersecurity to cloud solutions, we deliver trust and innovation.</p>
+            <a href="#contact" class="btn">Get Free Consultation</a>
+            <a href="#contact" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose">
+        <div class="container fade-in">
+            <h2>Why Choose Shrinanda Infotech?</h2>
+            <div class="highlights">
+                <div class="highlight">
+                    <i class="fas fa-users"></i>
+                    <h3>Expert IT Team</h3>
+                    <p>Certified professionals with years of experience.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock assistance for uninterrupted operations.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Infrastructure</h3>
+                    <p>Advanced security protocols to protect your data.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Customized Solutions</h3>
+                    <p>Tailored IT strategies for your unique needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our IT Services -->
+    <section id="services">
+        <div class="container fade-in">
+            <h2>Our IT Services</h2>
+            <div class="services-grid">
+                <div class="service-card glow">
+                    <h3>Managed IT Services</h3>
+                    <p>Comprehensive management of your IT infrastructure.</p>
+                </div>
+                <div class="service-card glow">
+                    <h3>Cloud Solutions (AWS / Azure)</h3>
+                    <p>Scalable cloud migrations and optimizations.</p>
+                </div>
+                <div class="service-card glow">
+                    <h3>Cybersecurity & Network Protection</h3>
+                    <p>Protect against threats with cutting-edge security.</p>
+                </div>
+                <div class="service-card glow">
+                    <h3>Web & Software Development</h3>
+                    <p>Custom applications and websites built to perform.</p>
+                </div>
+                <div class="service-card glow">
+                    <h3>IT Consulting & Maintenance</h3>
+                    <p>Expert advice and ongoing system upkeep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work -->
+    <section id="process">
+        <div class="container fade-in">
+            <h2>How We Work</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Analyze</h3>
+                    <p>Assess your current IT needs and challenges.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Design</h3>
+                    <p>Create a customized solution blueprint.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Deploy</h3>
+                    <p>Implement and integrate the solution seamlessly.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Support</h3>
+                    <p>Provide ongoing maintenance and optimization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case-studies">
+        <div class="container fade-in">
+            <h2>Case Studies / Success Stories</h2>
+            <div class="case-card">
+                <h3>Problem: Data Breach Vulnerability</h3>
+                <p>Solution: Implemented advanced cybersecurity protocols.</p>
+                <p>Result: 99% reduction in security incidents.</p>
+            </div>
+            <div class="case-card">
+                <h3>Problem: Slow Cloud Migration</h3>
+                <p>Solution: Optimized AWS deployment with custom tools.</p>
+                <p>Result: 50% faster performance and cost savings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section id="testimonials">
+        <div class="container fade-in">
+            <h2>Client Testimonials</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p>"Shrinanda Infotech transformed our IT infrastructure. Highly recommend!"</p>
+                    <cite>- John Doe, CEO</cite>
+                </div>
+                <div class="testimonial">
+                    <p>"Their cybersecurity expertise kept us secure during a major threat."</p>
+                    <cite>- Jane Smith, CTO</cite>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn" onclick="prevTestimonial()">Prev</button>
+                <button class="slider-btn" onclick="nextTestimonial()">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Lead Generation -->
+    <section id="contact">
+        <div class="container fade-in">
+            <h2>Contact Us</h2>
+            <form class="contact-form" onsubmit="return validateForm()">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="tel" id="phone" placeholder="Phone">
+                <textarea id="message" placeholder="Message" rows="5" required></textarea>
+                <button type="submit" class="btn glow">Submit</button>
+            </form>
+            <div class="contact-info">
+                <p>Phone: +1 (123) 456-7890</p>
+                <p>Email: info@shrinandainfotech.com</p>
+                <p>Location: New York, NY</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Shrinanda Infotech. All rights reserved.</p>
+            <div class="footer-links">
